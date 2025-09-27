@@ -1,0 +1,163 @@
+/* ===================== St Huxley — COMPLETE CSS ===================== */
+
+/* Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Oswald:wght@400;600;700&display=swap");
+
+/* Tokens */
+:root{
+  --ink:#2b2b2b;
+  --bar:#7a2e2e;          /* main accent */
+  --bar-dark:#5f2222;
+  --bar-light:#9c3c3c;
+  --paper:#fffaf8;
+  --hair:rgba(0,0,0,.08);
+
+  --focus-ring:#5f2222;   /* stronger focus outline */
+  --hover-bg:rgba(122,46,46,.08);
+}
+
+html{ font-size:62.5%; }                     /* 1rem = 10px */
+body{
+  font: 1.6rem/1.6 "Merriweather", Georgia, serif;
+  color:var(--ink);
+  background:#fcf7f5;
+  margin:0 auto;
+  max-width:1120px;
+  padding:0 2rem 4rem;
+}
+
+/* Top/bottom rules */
+body::before, body::after{
+  content:"";
+  display:block;
+  height:4px;
+  border-top:2px solid #b77a7a;
+  border-bottom:2px solid #b77a7a;
+  margin:1.6rem 0 2.4rem;
+  opacity:.65;
+}
+
+/* Headings */
+h1,h2,h3{
+  font-family:"Oswald",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  letter-spacing:.03em;
+  margin:2.4rem 0 1.2rem;
+}
+h1{ font-size:4rem; text-align:center; margin-top:1.2rem; }
+h2{ font-size:2.6rem; border-bottom:1px solid var(--hair); padding-bottom:.3rem; }
+h3{ font-size:2rem; }
+
+/* Paragraph rhythm */
+p{ margin:0 0 1.2rem; }
+section :is(h2,h3)+p{ text-indent:1.25rem; }
+
+/* Drop cap on the first paragraph */
+section:first-of-type p:first-of-type::first-letter{
+  float:left;
+  font-family:"Oswald",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  font-size:5.6rem; line-height:.9;
+  margin:.2rem .6rem 0 0; color:var(--bar);
+}
+
+/* Links */
+a{ transition: color .15s, background-color .15s, outline-color .15s; }
+a:link    { color:var(--bar);      text-decoration:underline; }
+a:visited { color:var(--bar-dark); text-decoration:underline; }
+a:hover,
+a:focus{
+  color:var(--bar);
+  text-decoration:none;
+  background:var(--hover-bg);
+  outline:2px solid var(--focus-ring);
+  outline-offset:2px;
+  border-radius:4px;
+}
+a:active{
+  color:#fff; background:var(--bar); text-decoration:none;
+  outline:2px solid var(--bar-dark); outline-offset:0; border-radius:4px;
+}
+
+/* External-link icon (inline SVG, no file needed, no comma gap) */
+a[href^="http"]::after{ content:none !important; } /* neutralize any old ::after */
+a[href^="http"]:not([href*="localhost"]):not([href*="127.0.0.1"]){
+  background-repeat:no-repeat;
+  background-size:.9em .9em;
+  background-position:right .2em center;
+  padding-right:1.15em;          /* room for icon inside the link */
+  margin-right:-.2em;            /* pulls punctuation back tight */
+  background-image:url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>\
+  <path fill='currentColor' d='M14 3h7v7h-2V7.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3z'/>\
+  <path fill='currentColor' d='M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z'/>\
+</svg>");
+}
+
+/* Lists */
+ul,ol{ margin:1.2rem 0; padding-left:2.2rem; }
+li{ line-height:1.6; margin:.2rem 0; }
+ul{ list-style:disc outside; }
+ul li::marker{ color:var(--bar); }
+
+/* Layout: 3 columns (section | aside | nav) */
+section{ max-width:70ch; }
+aside, nav{
+  background:var(--paper);
+  border:1px solid rgba(0,0,0,.06);
+  border-radius:12px;
+  box-shadow:0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06);
+  padding:1.6rem;
+}
+
+/* Body grid (starter HTML has section/aside/nav as siblings) */
+@media (min-width:900px){
+  body{
+    display:grid;
+    grid-template-columns:2fr 1.1fr .9fr;
+    gap:2.4rem; align-items:start;
+  }
+  header, footer, body::before, body::after{ grid-column:1 / -1; }
+  section{ grid-column:1; }
+  aside  { grid-column:2; }
+  nav    { grid-column:3; position:sticky; top:1.6rem; }
+}
+
+/* Aside: two columns for courses on medium+ screens */
+@media (min-width:640px){
+  aside ul{ columns:2; column-gap:2rem; }
+}
+
+/* Right-side NAV: individual button boxes */
+nav{ background:transparent; border:0; box-shadow:none; padding:0; }
+nav ul{
+  list-style:none; margin:0; padding:0;
+  display:flex; flex-direction:column; gap:1.6rem;
+}
+nav a{
+  display:flex; align-items:center; justify-content:center;
+  min-height:64px; padding:1.2rem 2rem;
+  border:2px solid #b77a7a; border-radius:12px;
+  background:#fff; text-align:center;
+  font-weight:600; font-size:1.8rem; letter-spacing:.02em;
+  color:var(--bar); text-decoration:none;
+  transition: transform .12s, box-shadow .15s, background-color .15s, border-color .15s;
+}
+nav a:hover,
+nav a:focus{
+  background:#fff7f6; border-color:var(--bar);
+  transform:translateY(-1px);
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  outline:0;
+}
+nav a:active{
+  transform:translateY(0);
+  background:var(--bar); color:#fff;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.18);
+}
+@media (max-width:899px){
+  nav a{ min-height:56px; font-size:1.6rem; }
+}
+
+/* Footer */
+footer p{ margin-top:2rem; font-size:1.4rem; opacity:.8; }
+
+/* ========================= end of CSS ========================= */
